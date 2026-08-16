@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Clientes{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>👤 Cadastrar Novo Cliente</h2>
+    <form method="POST" action="/clientes">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" name="nome" required placeholder="Ex: Maria Silva">
+            </div>
+            <div class="form-group">
+                <label for="telefone">Telefone</label>
+                <input type="text" id="telefone" name="telefone" placeholder="(81) 99999-0000">
+            </div>
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="email@exemplo.com">
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">💾 Salvar Cliente</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>📋 Lista de Clientes</h2>
+    {% if clientes %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Telefone</th>
+                <th>E-mail</th>
+                <th>Ação</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in clientes %}
+            <tr>
+                <td>{{ c.id }}</td>
+                <td>{{ c.nome }}</td>
+                <td>{{ c.telefone or '—' }}</td>
+                <td>{{ c.email or '—' }}</td>
+                <td>
+                    <a href="/clientes/excluir/{{ c.id }}" class="btn btn-danger"
+                       onclick="return confirm('Tem certeza? Os pets vinculados também serão removidos.')">
+                        🗑️ Excluir
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Nenhum cliente cadastrado ainda.</p>
+    {% endif %}
+</div>
+{% endblock %}

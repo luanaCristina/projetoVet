@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Relatórios{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>📊 Relatório Completo — Histórico Clínico</h2>
+    <p style="color:#666; margin-bottom:1rem;">
+        Consulta com <strong>INNER JOIN</strong> ligando as 4 tabelas: Consulta + Cliente + Pet + Veterinário.
+    </p>
+
+    {% if relatorio %}
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Data</th>
+                <th>Cliente</th>
+                <th>Telefone</th>
+                <th>Pet</th>
+                <th>Espécie/Raça</th>
+                <th>Veterinário</th>
+                <th>CRMV</th>
+                <th>Diagnóstico</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in relatorio %}
+            <tr>
+                <td>{{ r.consulta_id }}</td>
+                <td>{{ r.data_consulta.strftime('%d/%m/%Y %H:%M') if r.data_consulta else '—' }}</td>
+                <td>{{ r.nome_cliente }}</td>
+                <td>{{ r.telefone_cliente or '—' }}</td>
+                <td>{{ r.nome_pet }}</td>
+                <td>{{ r.especie }} / {{ r.raca or '—' }}</td>
+                <td>{{ r.nome_veterinario }}</td>
+                <td>{{ r.crmv }}</td>
+                <td>{{ r.diagnostico or '—' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Nenhuma consulta registrada para gerar relatório.</p>
+    {% endif %}
+</div>
+{% endblock %}

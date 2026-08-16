@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Veterinários{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>🩺 Cadastrar Novo Veterinário</h2>
+    <form method="POST" action="/veterinarios">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" name="nome" required placeholder="Dr(a). João Oliveira">
+            </div>
+            <div class="form-group">
+                <label for="crmv">CRMV</label>
+                <input type="text" id="crmv" name="crmv" required placeholder="CRMV-PE 12345">
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">💾 Salvar Veterinário</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>📋 Lista de Veterinários</h2>
+    {% if veterinarios %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>CRMV</th>
+                <th>Ação</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for v in veterinarios %}
+            <tr>
+                <td>{{ v.id }}</td>
+                <td>{{ v.nome }}</td>
+                <td>{{ v.crmv }}</td>
+                <td>
+                    <a href="/veterinarios/excluir/{{ v.id }}" class="btn btn-danger"
+                       onclick="return confirm('Tem certeza?')">
+                        🗑️ Excluir
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Nenhum veterinário cadastrado ainda.</p>
+    {% endif %}
+</div>
+{% endblock %}

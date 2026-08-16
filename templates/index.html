@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Painel Inicial{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>🐾 Sistema de Gestão Veterinária</h1>
+    <p>Gerencie clientes, pets, veterinários e consultas em um só lugar.</p>
+
+    <a href="/setup-db" class="btn btn-primary" onclick="return confirm('Deseja inicializar/atualizar as tabelas do banco de dados?')">
+        ⚙️ Inicializar Banco de Dados
+    </a>
+
+    <div class="features">
+        <div class="feature-card">
+            <div class="icon">👤</div>
+            <h3>Clientes</h3>
+            <p>Cadastro dos tutores</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🐕</div>
+            <h3>Pets</h3>
+            <p>Registro dos animais</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🩺</div>
+            <h3>Veterinários</h3>
+            <p>Equipe profissional</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">📅</div>
+            <h3>Consultas</h3>
+            <p>Agendamentos</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">📊</div>
+            <h3>Relatórios</h3>
+            <p>Histórico completo</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

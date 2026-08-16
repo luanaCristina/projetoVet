@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}Consultas{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>📅 Agendar Nova Consulta</h2>
+    <form method="POST" action="/consultas">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="data_consulta">Data e Hora</label>
+                <input type="datetime-local" id="data_consulta" name="data_consulta" required>
+            </div>
+            <div class="form-group">
+                <label for="cliente_id">Cliente (Tutor)</label>
+                <select id="cliente_id" name="cliente_id" required>
+                    <option value="">Selecione...</option>
+                    {% for c in clientes %}
+                    <option value="{{ c.id }}">{{ c.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="pet_id">Pet</label>
+                <select id="pet_id" name="pet_id" required>
+                    <option value="">Selecione...</option>
+                    {% for p in pets %}
+                    <option value="{{ p.id }}">{{ p.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="veterinario_id">Veterinário</label>
+                <select id="veterinario_id" name="veterinario_id" required>
+                    <option value="">Selecione...</option>
+                    {% for v in veterinarios %}
+                    <option value="{{ v.id }}">{{ v.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="diagnostico">Diagnóstico / Observações</label>
+            <textarea id="diagnostico" name="diagnostico" rows="3"
+                      placeholder="Descreva o motivo da consulta ou diagnóstico..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">💾 Agendar Consulta</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>📋 Consultas Agendadas</h2>
+    {% if consultas %}
+    <table>
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Cliente</th>
+                <th>Pet</th>
+                <th>Veterinário</th>
+                <th>Diagnóstico</th>
+                <th>Ação</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in consultas %}
+            <tr>
+                <td>{{ c.data_consulta.strftime('%d/%m/%Y %H:%M') if c.data_consulta else '—' }}</td>
+                <td>{{ c.nome_cliente }}</td>
+                <td>{{ c.nome_pet }}</td>
+                <td>{{ c.nome_vet }}</td>
+                <td>{{ c.diagnostico[:50] ~ '...' if c.diagnostico and c.diagnostico|length > 50 else c.diagnostico or '—' }}</td>
+                <td>
+                    <a href="/consultas/excluir/{{ c.id }}" class="btn btn-danger"
+                       onclick="return confirm('Tem certeza que deseja cancelar esta consulta?')">
+                        🗑️ Cancelar
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Nenhuma consulta agendada. Cadastre clientes, pets e veterinários primeiro!</p>
+    {% endif %}
+</div>
+{% endblock %}
